@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABNT Automático | Seu Trabalho Acadêmico em Segundos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <main id="landing-page" class="view-section active">
+        
+        <header class="header-nav">
+            <div class="container-nav">
+                <div class="logo" id="logo-home" style="cursor: pointer;">
+                    <i class="fa-solid fa-file-alt logo-icon"></i>
+                    <span>ABNT Automático</span>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#planos"><i class="fa-solid fa-crown plans-icon"></i> Planos</a></li>
+                        <li><button id="btn-start-nav" class="btn-create">Criar meu trabalho</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Crie seu trabalho acadêmico em <br>ABNT em segundos</h1>
+                <p>Preencha os campos e receba seu trabalho formatado automaticamente nas normas ABNT.</p>
+                <button id="btn-start-hero" class="btn-primary">Criar meu trabalho</button>
+            </div>
+        </section>
+
+        <section class="how-it-works-section">
+            <div class="container">
+                <h2>Como funciona?</h2>
+                <div class="step-cards">
+                    <div class="card">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3>Preencha o formulário</h3>
+                        <p>Insira os dados do seu trabalho: capa, resumo, introdução, desenvolvimento, conclusão e referências.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <h3>Gere o documento</h3>
+                        <p>O sistema formata tudo automaticamente nas normas ABNT com um clique.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                        <h3>Baixe o PDF</h3>
+                        <p>Visualize o resultado e exporte seu trabalho pronto em PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits-section">
+            <div class="container">
+                <h2>Por que usar o ABNT Automático?</h2>
+                <div class="benefit-cards">
+                    <div class="benefit-card">
+                        <i class="fa-solid fa-stopwatch benefit-icon"></i>
+                        <h3>Economize tempo</h3>
+                        <p>Não perca horas formatando. Em segundos seu trabalho está pronto.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fa-solid fa-check-square benefit-icon"></i>
+                        <h3>Evite erros</h3>
+                        <p>Margens, fonte, espaçamento — tudo seguindo as normas ABNT.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fa-solid fa-file-pdf benefit-icon"></i>
+                        <h3>PDF instantâneo</h3>
+                        <p>Gere e baixe seu trabalho formatado em PDF de alta qualidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="planos" class="pricing-section">
+            <div class="container">
+                <div class="pricing-header">
+                    <span class="badge-planos"><i class="fa-solid fa-crown highlight-gold"></i> Planos</span>
+                    <h2>Escolha seu plano</h2>
+                    <p>Comece grátis ou desbloqueie o poder da IA para gerar seus trabalhos acadêmicos automaticamente.</p>
+                </div>
+
+                <div class="pricing-cards">
+                    <div class="pricing-card free-plan">
+                        <h3>Gratuito</h3>
+                        <p class="plan-desc">Ideal para quem precisa formatar trabalhos simples</p>
+                        <div class="plan-price">
+                            <span class="currency">R$</span> <span class="value">0</span><span class="period">/mês</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Formatação ABNT automática</li>
+                            <li><i class="fa-solid fa-check"></i> Pré-visualização do documento</li>
+                            <li><i class="fa-solid fa-check"></i> 3 downloads de PDF por mês</li>
+                            <li><i class="fa-solid fa-check"></i> Seções básicas (capa, resumo, introdução, desenvolvimento, conclusão, referências)</li>
+                        </ul>
+                        <button class="btn-outline" onclick="switchView('form')">Começar grátis</button>
+                    </div>
+
+                    <div class="pricing-card premium-plan">
+                        <div class="popular-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Mais popular</div>
+                        <h3>Premium</h3>
+                        <p class="plan-desc">Para estudantes que querem economizar ainda mais tempo</p>
+                        <div class="plan-price">
+                            <span class="currency">R$</span> <span class="value">19,90</span><span class="period">/mês</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Tudo do plano Gratuito</li>
+                            <li><i class="fa-solid fa-check"></i> Downloads ilimitados de PDF</li>
+                            <li><i class="fa-solid fa-check"></i> Geração de texto com IA (resumo, introdução, desenvolvimento, conclusão)</li>
+                            <li><i class="fa-solid fa-check"></i> Seções extras (agradecimentos, sumário, apêndices)</li>
+                            <li><i class="fa-solid fa-check"></i> Suporte prioritário</li>
+                            <li><i class="fa-solid fa-check"></i> Sem marca d'água</li>
+                        </ul>
+                        <button class="btn-dark"><i class="fa-solid fa-wand-magic-sparkles"></i> Assinar Premium</button>
+                    </div>
+                </div>
+                <p class="cancel-text">Cancele a qualquer momento. Sem compromisso.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <main id="work-form" class="view-section">
+        <div class="form-container">
+            <h2>Dados do Trabalho</h2>
+            
+            <section class="form-group">
+                <h3>Capa</h3>
+                <input type="text" id="autor" placeholder="Nome do Autor (Ex: João Silva)">
+                <input type="text" id="titulo" placeholder="Título do Trabalho">
+                <input type="text" id="instituicao" placeholder="Instituição">
+                <input type="text" id="curso" placeholder="Curso">
+                <input type="text" id="professor" placeholder="Professor">
+                <input type="text" id="cidade" placeholder="Cidade (Ex: Manaus)">
+                <input type="text" id="ano" placeholder="Ano (Ex: 2026)">
+            </section>
+
+            <section class="form-group">
+                <h3>Conteúdo</h3>
+                
+                <label>Resumo <button class="btn-ia" onclick="gerarIA('resumo')">✨ Gerar com IA</button></label>
+                <textarea id="resumo" rows="4"></textarea>
+
+                <label>Introdução <button class="btn-ia" onclick="gerarIA('introducao')">✨ Gerar com IA</button></label>
+                <textarea id="introducao" rows="6"></textarea>
+
+                <label>Desenvolvimento</label>
+                <textarea id="desenvolvimento" rows="8"></textarea>
+
+                <label>Conclusão <button class="btn-ia" onclick="gerarIA('conclusao')">✨ Gerar com IA</button></label>
+                <textarea id="conclusao" rows="6"></textarea>
+
+                <label>Referências (Futura feature: Gerador automático de ref.)</label>
+                <textarea id="referencias" rows="4"></textarea>
+            </section>
+
+            <div class="actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="button" id="btn-back-home" class="btn-secondary">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao Início
+                </button>
+                
+                <button type="button" id="btn-generate" class="btn-primary-form">
+                    Gerar Documento <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <main id="document-preview-section" class="view-section">
+        <div class="preview-header">
+            <button id="btn-back" class="btn-secondary">Voltar ao Editor</button>
+            <button id="btn-download" class="btn-accent">Baixar em PDF</button>
+        </div>
+
+        <div class="preview-container">
+            <div id="a4-document" class="a4-page">
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Adicionar os event listeners para os novos botões da navbar e hero
+        document.getElementById('btn-start-nav').addEventListener('click', () => switchView('form'));
+        document.getElementById('btn-start-hero').addEventListener('click', () => switchView('form'));
+    </script>
+</body>
+</html>

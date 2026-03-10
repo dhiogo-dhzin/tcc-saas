@@ -6,7 +6,7 @@ async function authenticate(req, res, next) {
 
   try {
     const decoded = await admin.auth().verifyIdToken(token);
-    req.user = decoded;
+    req.user = decoded; // contém uid, email, etc.
     next();
   } catch {
     res.status(401).json({ error: 'Token inválido' });

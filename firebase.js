@@ -1,8 +1,8 @@
+
 const admin = require('firebase-admin');
-const serviceAccount = require('./tcc-saas-firebase-adminsdk-fbsvc-07e8436048.json');
+const serviceAccount = require('./caminho/para/seu-json.json'); // ou variáveis
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });
-
 module.exports = admin;

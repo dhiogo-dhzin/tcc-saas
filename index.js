@@ -15,6 +15,11 @@ app.use('/api/payment', require('./routes/payment'));
 app.use('/api/ai', require('./routes/ai-text')); // junto com a rota de correção
 app.use('/api/user', require('./routes/user'));
 
+const cors = require('cors');
+app.use(cors({
+  origin: 'https://tcc-saas.web.app' // ou seu domínio do Firebase
+}));
+
 // Webhook do Stripe precisa do body cru
 app.post('/webhook/stripe', express.raw({ type: 'application/json' }), require('./routes/payment').webhook);
 

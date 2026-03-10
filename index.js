@@ -4,25 +4,25 @@ require('dotenv').config();
 
 const app = express();
 
-// Middlewares
-app.use(cors());
+// Configuração do CORS (permitir apenas seu frontend no Firebase)
+app.use(cors({
+  origin: 'https://tcc-saas.web.app' // substitua pelo seu domínio real se for outro
+}));
+
+// Middleware para interpretar JSON
 app.use(express.json());
 
 // Rotas
-app.use('/api/ai', require('./routes/ai'));
+app.use('/api/ai', require('./routes/ai'));          // correção de código
+app.use('/api/ai', require('./routes/ai-text'));     // geração de texto (pode juntar em um arquivo só, mas funciona)
 app.use('/api/documents', require('./routes/documents'));
 app.use('/api/payment', require('./routes/payment'));
-app.use('/api/ai', require('./routes/ai-text')); // junto com a rota de correção
 app.use('/api/user', require('./routes/user'));
 
-const cors = require('cors');
-app.use(cors({
-  origin: 'https://tcc-saas.web.app' // ou seu domínio do Firebase
-}));
-
-// Webhook do Stripe precisa do body cru
+// Webhook do Stripe precisa do body cru (raw)
 app.post('/webhook/stripe', express.raw({ type: 'application/json' }), require('./routes/payment').webhook);
 
+// Rota de teste
 app.get('/', (req, res) => res.send('API TCC SaaS funcionando!'));
 
 const PORT = process.env.PORT || 3001;
